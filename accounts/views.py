@@ -6,7 +6,8 @@ from pages.models import TAProfile
 from .forms import CustomUserCreationForm, StudentProfileForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from .models import StudentProfile
+from .models import StudentProfile, Connection
+from django.db.models import Q
 from django.contrib import messages
 
 class SignUpView(CreateView):
@@ -74,4 +75,32 @@ def student_profile(request):
 
     return render(request, "accounts/student_profile.html", {
         "form": form
+    })
+
+
+@login_required
+def friends_list(request):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connections = Connection.objects.filter(
+    Q(sender=current_profile) | Q(receiver=current_profile),
+    status=Connection.Status.ACCEPTED
+    )
+
+    friends = []
+
+
+    for connection in connections:
+        if connection.sender == current_profile:
+            friends.append(connection.receiver)
+        else:
+            friends.append(connection.sender)
+
+    return render(request, "accounts/friends_list.html", {
+        "friends": friends 
     })

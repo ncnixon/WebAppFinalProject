@@ -1,0 +1,8 @@
+<h1>My Friends</h1>
+
+{% for friend in friends %}
+    <p>{{ friend.display_name }}</p>
+{% empty %}
+    <p>You haven't added any friends yet.</p>
+
+{% endfor %}
