@@ -6,7 +6,8 @@ from pages.models import TAProfile
 from .forms import CustomUserCreationForm, CustomUserChangeForm, StudentProfileForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from .models import StudentProfile, CustomUser
+from .models import StudentProfile, CustomUser, Connection, Block
+from django.db.models import Q
 from django.contrib import messages
 
 class SignUpView(CreateView):
