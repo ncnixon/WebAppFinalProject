@@ -1,6 +1,8 @@
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.functions import Least, Greatest
+
 
 class CustomUser(AbstractUser):
     YEARS = [
@@ -268,6 +270,22 @@ class Connection(models.Model):
     updated_at = models.DateTimeField(
         auto_now=True
     )
+
+#disable ability to friend yourself and add unique_student connection
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                check=~models.Q(sender=models.F("receiver")),
+                name="prevent_self_connection"
+            ),
+            models.UniqueConstraint(
+                Least("sender_id", "receiver_id"),
+                Greatest("sender_id", "receiver_id"),
+                name="unique_student_connection"
+            )
+        ]
+
+
 
 
 
