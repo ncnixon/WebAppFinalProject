@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import date, timedelta
+from django.utils import timezone
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
@@ -6,8 +7,11 @@ from pages.models import TAProfile
 from .forms import CustomUserCreationForm, StudentProfileForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from .models import StudentProfile
+from .models import StudentProfile, Connection, Block
+from django.db.models import Q
 from django.contrib import messages
+from django.shortcuts import get_object_or_404
+from django.views.decorators.http import require_POST
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
@@ -75,3 +79,261 @@ def student_profile(request):
     return render(request, "accounts/student_profile.html", {
         "form": form
     })
+
+
+@login_required
+def friends_list(request):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connections = Connection.objects.filter(
+    Q(sender=current_profile) | Q(receiver=current_profile),
+    status=Connection.Status.ACCEPTED
+    )
+
+    friends = []
+
+
+    for connection in connections:
+        if connection.sender == current_profile:
+            friend = connection.receiver
+        else:
+            friend = connection.sender
+
+        friends.append({
+            "profile": friend,
+            "connection_id": connection.id
+        })
+
+    incoming_requests = Connection.objects.filter(
+        receiver=current_profile,
+        status=Connection.Status.PENDING
+    )
+    outgoing_requests = Connection.objects.filter(
+        sender=current_profile,
+        status=Connection.Status.PENDING
+    )
+
+    return render(request, "accounts/friends_list.html", {
+        "friends": friends,
+        "incoming_requests": incoming_requests,
+        "outgoing_requests": outgoing_requests
+    })
+
+
+@login_required
+@require_POST #prevents friend request from sending by simply visiting URL
+def send_friend_request(request, profile_id): #profile_id is user being added
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    target_profile = get_object_or_404( #retrieve added students profile or return a 404.
+        StudentProfile,
+        id=profile_id
+    )
+
+    if current_profile == target_profile:
+        messages.error(request, "you cannot send yourself a friend request.")
+        return redirect("friends_list")
+
+    #Blocked profile requests = denial
+    is_blocked = Block.objects.filter(
+        Q(blocker=current_profile, blockee=target_profile) |
+        Q(blocker=target_profile, blockee=current_profile)
+    ).exists() #will return True if block exists
+
+    if is_blocked:
+        messages.error(request, "Unable to send friend request.")
+        return redirect("friends_list")
+
+    existing_connection = Connection.objects.filter(
+        Q(sender=current_profile, receiver=target_profile) |
+        Q(sender=target_profile, receiver=current_profile)
+    ).first()
+
+    #create pending friend request in database, send back to friends list
+    if existing_connection is None:
+        Connection.objects.create(
+            sender=current_profile,
+            receiver=target_profile,
+            status=Connection.Status.PENDING
+        )
+        messages.success(request, "Friend request sent!")
+        return redirect("friends_list")
+
+    #no duplicate requests!
+    if existing_connection.status == Connection.Status.PENDING:
+        messages.info(request, "A friend request is already pending.")
+        return redirect("friends_list")
+
+    if existing_connection.status == Connection.Status.ACCEPTED:
+        messages.info(request, "You are already friends.")
+        return redirect("friends_list")
+
+
+    #prevent multiple friend requests if REJECTED less than 7 days old.
+    time_elapsed = timezone.now() - existing_connection.updated_at
+
+    if existing_connection.status == Connection.Status.REJECTED and time_elapsed < timedelta(days=7):
+        messages.error(request, "Unable to send friend request at this time.")
+        return redirect("friends_list")
+
+    if existing_connection.status == Connection.Status.WITHDRAWN and time_elapsed < timedelta(days=1):
+        messages.error(request, "Unable to send friend request at this time.")
+        return redirect("friends_list")
+
+    if existing_connection.status == Connection.Status.DISCONNECTED and time_elapsed < timedelta(days=7):
+        messages.error(request, "Unable to send friend request at this time.")
+        return redirect("friends_list")
+
+    existing_connection.sender = current_profile
+    existing_connection.receiver = target_profile
+    existing_connection.status = Connection.Status.PENDING
+    existing_connection.save()
+
+    messages.success(request, "Friend request sent!")
+    return redirect("friends_list")
+
+
+@login_required
+@require_POST
+def accept_friend_request(request, connection_id):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connection = get_object_or_404(
+        Connection,
+        id=connection_id
+    )
+
+    if current_profile != connection.receiver:
+        messages.error(request, "Unable to accept friend request.")
+        return redirect("friends_list")
+
+    if connection.status != Connection.Status.PENDING:
+        messages.error(request, "Unable to accept friend request.")
+        return redirect("friends_list")
+
+    is_blocked = Block.objects.filter(
+        Q(blocker=connection.sender, blockee=connection.receiver) |
+        Q(blocker=connection.receiver, blockee=connection.sender)
+    ).exists()
+
+    if is_blocked:
+        messages.error(request, "Unable to accept friend request.")
+        return redirect("friends_list")
+
+    # change connection status-> save connection-> notify student -> redirect
+    connection.status = Connection.Status.ACCEPTED
+    connection.save()
+    messages.success(request, "friend request accepted!")
+    return redirect("friends_list")
+
+
+#declining friend requests
+@login_required
+@require_POST
+
+def decline_friend_request(request, connection_id):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connection = get_object_or_404(
+        Connection,
+        id=connection_id
+    )
+
+    if current_profile != connection.receiver:
+        messages.error(request, "Unable to decline friend request.")
+        return redirect("friends_list")
+
+    if connection.status != Connection.Status.PENDING:
+        messages.error(request,"Unable to decline friend request.")
+        return redirect("friends_list")
+
+    connection.status = Connection.Status.REJECTED
+    connection.save()
+
+    messages.success(request, "Friend request declined.")
+    return redirect("friends_list")
+
+
+#withdraw friend request to user
+@login_required
+@require_POST
+
+def withdraw_friend_request(request, connection_id):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connection = get_object_or_404(
+        Connection,
+        id=connection_id
+    )
+
+    if current_profile != connection.sender:
+        messages.error(request, "Unable to withdraw friend request.")
+        return redirect("friends_list")
+
+    if connection.status != Connection.Status.PENDING:
+        messages.error(request, "Unable to withdraw friend request.")
+        return redirect("friends_list")
+
+    connection.status = Connection.Status.WITHDRAWN
+    connection.save()
+
+    messages.success(request, "Friend request withdrawn.")
+    return redirect("friends_list")
+
+
+@login_required
+@require_POST
+
+def remove_friend(request, connection_id):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    connection = get_object_or_404(
+        Connection,
+        id=connection_id
+    )
+
+    if current_profile != connection.sender and current_profile != connection.receiver:
+        messages.error(request, "Unable to remove friend.")
+        return redirect("friends_list")
+
+    if connection.status != Connection.Status.ACCEPTED:
+        messages.error(request, "Unable to remove friend.")
+        return redirect("friends_list")
+
+    connection.status = Connection.Status.DISCONNECTED
+    connection.save()
+
+    messages.success(request, "Friend removed.")
+    return redirect("friends_list")
+
+
