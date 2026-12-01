@@ -1,5 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.functions import Least, Greatest
+
 
 class CustomUser(AbstractUser):
     display_name = models.CharField(max_length=100)
@@ -70,6 +72,22 @@ class Connection(models.Model):
     updated_at = models.DateTimeField(
         auto_now=True
     )
+
+#disable ability to friend yourself and add unique_student connection
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                check=~models.Q(sender=models.F("receiver")),
+                name="prevent_self_connection"
+            ),
+            models.UniqueConstraint(
+                Least("sender_id", "receiver_id"),
+                Greatest("sender_id", "receiver_id"),
+                name="unique_student_connection"
+            )
+        ]
+
+
 
 
 

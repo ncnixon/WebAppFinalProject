@@ -1,8 +1,52 @@
 <h1>My Friends</h1>
 
 {% for friend in friends %}
-    <p>{{ friend.display_name }}</p>
+    <p>{{ friend.profile.display_name }}</p>
+
+    <form method="POST" action="{% url 'remove_friend' friend.connection_id %}">
+        {% csrf_token %}
+        <button type="submit">Remove Friend</button>
+    </form>
+
 {% empty %}
     <p>You haven't added any friends yet.</p>
 
+{% endfor %}
+
+<hr>
+
+<h2>Incoming Friend Requests</h2>
+
+{% for connection in incoming_requests %}
+    <p>{{ connection.sender.display_name }}</p>
+
+    <form method="POST" action="{% url 'accept_friend_request' connection.id %}">
+        {% csrf_token %}
+        <button type="submit">Accept</button>
+    </form>
+
+    <form method="POST" action="{% url 'decline_friend_request' connection.id %}">
+        {% csrf_token %}
+        <button type="submit">Decline</button>
+    </form>
+
+{% empty %}
+    <p>No incoming friend requests.</p>
+{% endfor %}
+
+
+<hr>
+
+<h2>Outgoing Friend Requests</h2>
+
+{% for connection in outgoing_requests %}
+    <p>{{ connection.receiver.display_name }}</p>
+
+    <form method="POST" action="{% url 'withdraw_friend_request' connection.id %}">
+        {% csrf_token %}
+        <button type="submit">Withdraw</button>
+    </form>
+
+{% empty %}
+    <p>No outgoing friend requests.</p>
 {% endfor %}
