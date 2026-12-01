@@ -26,6 +26,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
+    path("events/", include('events.urls')),
     path("", include("pages.urls")),
 ]
 #stuff for profile pic. will likely need to change before deploying when we setup an actual pic storage system
