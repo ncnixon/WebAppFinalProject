@@ -12,6 +12,8 @@
 </head>
 
 <body class="base-body">
+    <a href="#main-div-structure" class="skip-link">Skip to Main Content</a>
+    <header class="nav-sticky">
     <nav class="navbar navbar-expand-lg bg-body-tertiary" style="padding:0">
     <div class="container-fluid" id="nav-bar">
         <a class="navbar-brand" href="{% url 'home' %}">OnlyFriends</a>
@@ -36,7 +38,7 @@
                         </a>
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink" id="event-dropdown">
-                            <li id="event-item"><a class="dropdown-item" href="#" >View Events</a></li>
+                            <li id="event-item"><a class="dropdown-item" href="#" >View Events</a></li>   
                             <li id="event-item"><a class="dropdown-item" href="#" >Create Event</a></li>
                             <li id="event-item"><a class="dropdown-item" href="#" >Manage Events</a></li>
                         </ul>
@@ -107,8 +109,9 @@
         </div>
     </div>
 </nav>
+</header>
 <main>
-    <div class="container">
+    <div class="container" id="main-div-structure">
         {% block content %}
         {% endblock content %}
     </div>

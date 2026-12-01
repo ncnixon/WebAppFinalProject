@@ -87,11 +87,33 @@
 {% else %}
     <div class="hero-section">
         <h1 id="hero-title">Welcome to OnlyFriends!</h1>
-        <p>The BEST place to find friends and events at the University of Montana.</p>
+        <p class="hero-text">The BEST place to find friends and events at the University of Montana.</p>
         <div class="hero-account-links">
-            <a href="{% url 'login' %}" style="text-decoration-style: dotted; color:#31718a">Log In</a> |
-            <a href="{% url 'signup' %}" style="text-decoration-style: dotted; color:#31718a">Create an Account</a>
+            <a href="{% url 'login' %}">Log In</a> |
+            <a href="{% url 'signup' %}">Create an Account</a>
         </div>
+    </div>
+    <div class="perk-cards">
+        <ul id="promotions">
+            <li id="num1">
+                <section  class="promotion-card">
+                    <h3 id="promotion-title"><strong>Find New Friends</strong></h3>
+                    <p>Flip through everyone's interests to find your new best friend.</p>
+                </section>
+            </li>
+            <li id="num2">
+                <section class="promotion-card">
+                    <h3 id="promotion-title"><strong>RSVP to Events</strong></h3>
+                    <p>Whether it be on or off campus, attend an event that suits you or break out and try something new.</p>
+                </section>
+            </li>
+            <li id="num3">
+                <section class="promotion-card">
+                    <h3 id="promotion-title"><strong>Create Connection</strong></h3>
+                    <p>New student or old, connect with other people through new experiences.</p>
+                </section>
+            </li>
+        </ul>
     </div>
 {% endif %}
 
