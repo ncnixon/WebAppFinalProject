@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');   
+@import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ephesis&family=Quicksand:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');  
 /*covik-sans,Arial,"sans-serif"*/
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,6 +38,10 @@ body{
     margin: 0;
 }
 
+main{
+    margin: 0;
+}
+
 h1, h2, h4{
     font-family: Quicksand;
     padding-top: 1rem;
@@ -48,7 +54,31 @@ h1, h2, h4{
     background-color: var(--cream);
     color: var(--dark-text);
 }
+
+.container{
+    margin: 0;
+}
+/*~~~~~~~~~skip link~~~~~~~~~~*/
+.skip-link{
+    position: absolute;
+    left: -500px;
+    top: 0;
+    font-family: Quicksand, Ephesis;
+    font-size: small;
+    background: var(--light-blue);
+    color: var(--dark-text);
+}
+
+.skip-link:focus{
+    left: 1rem;
+    top: 4rem;
+}
 /*~~~~~~~~navigation bar~~~~~~~~~*/
+.nav-sticky{
+    position: sticky;
+    top: 0;
+}
+
 #nav-bar{
     background-color: var(--maroon); 
     padding: 0.5rem; 
@@ -152,11 +182,32 @@ h1, h2, h4{
 
 /*~~~~~~~~~~~~~event dropdown~~~~~~~~~~~~~~~~*/
 #event-item a{
+    color: var(--cream);
+}
+#event-item a:hover{
+    background-color: var(--light-blue);
     color: var(--dark-text);
+}
+
+#event-dropdown{
+    background-color: var(--maroon);
+    border-color: var(--maroon-dark);
+    border-width: 3px;
 }
 /*~~~~~~~~~~~~~people dropdown~~~~~~~~~~~~~~~~*/
 #people-item a{
+    color: var(--cream);
+}
+
+#people-item a:hover{
+    background-color: var(--light-blue);
     color: var(--dark-text);
+}
+
+#people-dropdown{
+    background-color: var(--maroon);
+    border-color: var(--maroon-dark);
+    border-width: 3px;
 }
 /*********log-in***********/
 #login-btn{
@@ -168,6 +219,7 @@ h1, h2, h4{
     padding: 8px;
     padding-left: 20px;
     padding-right: 20px;
+    min-width: 250px;
 }
 
 #login-btn:hover{
@@ -176,7 +228,14 @@ h1, h2, h4{
 }
 
 .text-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     max-width: 40%;
+}
+
+#enter-text{
+    min-width: 400px;
 }
 /********sign-up*********/
 #signup-btn{
@@ -189,15 +248,12 @@ h1, h2, h4{
     padding-left: 20px;
     padding-right: 20px;
     margin-bottom: 3rem;
+    min-width: 250px;
 }
 
 #signup-btn:hover{
     background-color: var(--maroon-dark);
     color:var(--white);
-}
-
-.text-box{
-    max-width: 40%;
 }
 /*************student profile************/
 #student-background{
@@ -249,11 +305,18 @@ h1, h2, h4{
     color: var(--white);
 }
 /**********home page**************/
+/*~~~~~~~~~~hero section~~~~~~~~~~*/
 .hero-section{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background-image: linear-gradient(to left, rgba(255,0,0,0), var(--maroon-dark)),
+                    url(../images/dean-of-students.jpeg);
+    background-size: cover;
+    background-position: bottom;
+    padding: 5rem;
+    margin: 0;
 }
 
 .hero-account-links{
@@ -263,6 +326,98 @@ h1, h2, h4{
     gap: 10px;
 }
 
+.hero-account-links a{
+    background-color: var(--orange-red);
+    border-radius: 12px;
+    padding: 10px;
+    color: var(--cream);
+    text-decoration-style: dotted;
+}
+
+.hero-account-links a:hover{
+    background-color: var(--light-blue);
+    color: var(--dark-text);
+    text-decoration-style:solid;
+}
+
 #hero-title{
     margin-top: 4rem;
+    color: var(--cream);
+}
+
+.hero-text{
+    color: var(--cream);
+    padding-bottom: 1rem;
+}
+
+#main-div-structure{
+    margin: 0;
+    padding: 0;
+    min-width: 100%;
+}
+/*~~~~~~~~~~site perks~~~~~~~~~*/
+.perk-cards{
+    padding-top: 3rem;
+}
+
+#promotions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    font-family: Nunito;
+    padding-bottom: 3rem;
+}
+
+#num1{
+    background-image: url(../images/make-friends-lead.jpeg);
+    background-position: center;
+    background-size:cover;
+    border-radius: 1rem;
+    padding-bottom: 0;
+}
+
+#num2{
+    background-image: url(../images/people_flag.jpg);
+    background-size:cover;
+    border-radius: 1rem;
+}
+
+#num3{
+    background-image: url(../images/crowd.jpg);
+    background-size:cover;
+    border-radius: 1rem;
+}
+
+.promotion-card{
+    width: 375px;
+    border-radius: 1rem;
+    height: 250px;
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,1));
+    color: white;
+    padding-top: 8rem;
+    padding-left: 1.5rem;
+    padding-bottom: 1rem;
+    box-shadow: 2px 2px 12px black;
+    
+}
+
+#promotion-title{
+    font-size: 25px;
+    font-family: Akshar, Nunito
+}
+/*----------password change---------*/
+.password-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%; 
+    margin: 0 auto;
+}
+
+.password-box p{
+     text-align: center;
 }

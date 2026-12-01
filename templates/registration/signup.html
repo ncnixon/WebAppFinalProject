@@ -16,7 +16,7 @@
             {% csrf_token %}
             
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                         {{ form.username|as_crispy_field }}
                         {{ form.display_name|as_crispy_field }}
                         {{ form.email|as_crispy_field }}
@@ -24,20 +24,20 @@
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-2">
+                <div>
                         {{ form.birthday|as_crispy_field }}
                 </div>
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                         {{ form.password1|as_crispy_field }}
                         {{ form.password2|as_crispy_field }}
                 </div>
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                     <button class="btn btn-success w-100" type="submit" id="signup-btn">Sign Up</button>
                 </div>
             </div>
@@ -47,7 +47,7 @@
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                     <a href="{% url 'login' %}" class="btn btn-success w-100" id="signup-btn">Login</a>                
                 </div>
             </div>

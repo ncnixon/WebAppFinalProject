@@ -16,13 +16,13 @@
             {% csrf_token %}
 
              <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div id="enter-text">
                     {{ form|crispy }}
                 </div>
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                     <button class="btn btn-success w-100" type="submit" id="login-btn">Log In</button>
                 </div>
             </div>
@@ -32,7 +32,7 @@
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div>
                     <a href="{% url 'signup' %}" class="btn btn-success w-100" id="signup-btn">Sign Up</a>                
                 </div>
             </div>
