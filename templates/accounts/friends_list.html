@@ -1,3 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
 <h1>My Friends</h1>
 
 {% for friend in friends %}
@@ -50,3 +52,4 @@
 {% empty %}
     <p>No outgoing friend requests.</p>
 {% endfor %}
+{% endblock content %}
