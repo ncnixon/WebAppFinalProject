@@ -6,7 +6,7 @@
 {% block content %}
 <div class="event-entry">
     <h1>{{ object.title }}</h1>
-    <h4>Host: {{ object.event_host }} | Date: {{ object.date_time }} | Location: {{ object.location }}</h4>
+    <h4>Host: {{ object.event_host }} | When: {{ object.start_date_time }} to {{ object.end_date_time }} | Location: {{ object.location }}</h4>
     <p>{{ object.description }}</p>
 </div>
 
