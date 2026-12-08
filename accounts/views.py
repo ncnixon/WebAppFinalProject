@@ -32,15 +32,16 @@ class SignUpView(CreateView):
             if age < 16:
                 return render(self.request, "registration/age_too_young.html")
 
-       
-        response = super().form_valid(form) #save new user 
-        login(self.request, self.object)
+
+
         #return render(self.request, "registration/finish_acc_setup.html")
-        
-        return response #login page redirect
+
+        response = super().form_valid(form)
+        login(self.request, self.object)
+        return response
 
 #only registered users can access profile page
-@login_required 
+@login_required
 # Retrieve an existing profile without creating a new one.
 def student_profile(request):
     profile = StudentProfile.objects.filter(
@@ -73,7 +74,7 @@ def finish_acc_setup(request):
     if request.method == "POST":
         form = CustomUserChangeForm(request.POST, request.FILES, instance=request.user)
 
-        if form.is_valid(): 
+        if form.is_valid():
             stuff = form.save(commit=False)
             stuff.user = request.user
             stuff.save()
@@ -342,3 +343,61 @@ def remove_friend(request, connection_id):
     return redirect("friends_list")
 
 
+@login_required
+def find_friends(request):
+    current_profile = StudentProfile.objects.filter(
+        user=request.user
+    ).first()
+
+    if current_profile is None:
+        return redirect("student_profile")
+
+    blocked_profiles = Block.objects.filter(
+        blocker=current_profile
+    ).values_list("blockee_id", flat=True)
+
+    blocked_by_profiles = Block.objects.filter(
+        blockee=current_profile
+    ).values_list("blocker_id", flat=True)
+
+    students = StudentProfile.objects.exclude(
+        id=current_profile.id
+    ).exclude(
+        id__in=blocked_profiles
+    ).exclude(
+        id__in=blocked_by_profiles
+    ).order_by("display_name")
+
+
+    for student in students:
+        connection = Connection.objects.filter(
+            Q(sender=current_profile, receiver=student) |
+            Q(sender=student, receiver=current_profile)
+        ).first()
+
+        student.relationship_status = "available"
+
+        if connection:
+            if connection.status == Connection.Status.ACCEPTED:
+                student.relationship_status = "friends"
+
+            elif connection.status == Connection.Status.PENDING:
+                student.relationship_status = "pending"
+
+            else:
+                time_elapsed = timezone.now() - connection.updated_at
+
+                if connection.status == Connection.Status.WITHDRAWN:
+                    if time_elapsed < timedelta(days=1):
+                        student.relationship_status = "unavailable"
+
+                elif connection.status in [
+                    Connection.Status.REJECTED,
+                    Connection.Status.DISCONNECTED
+                ]:
+                    if time_elapsed < timedelta(days=7):
+                        student.relationship_status = "unavailable"
+
+    return render(request, "accounts/find_friends.html", {
+        "students": students
+    })

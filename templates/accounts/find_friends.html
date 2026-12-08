@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Find Friends{% endblock title %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Find Friends</h1>
+    <p>Discover and connect with other students.</p>
+
+    <div class="row g-3">
+
+        {% for student in students %}
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ student.display_name }}
+                    </h5>
+
+                    <p>{{ student.major|default:"" }}</p>
+
+                    {% if student.relationship_status == "friends" %}
+
+    <span class="badge bg-success">
+        Already Friends
+    </span>
+
+{% elif student.relationship_status == "pending" %}
+
+    <span class="badge bg-warning text-dark">
+        Request Pending
+    </span>
+
+{% elif student.relationship_status == "unavailable" %}
+
+    <span class="badge bg-secondary">
+        Temporarily Unavailable
+    </span>
+
+{% else %}
+
+    <form method="POST"
+          action="{% url 'send_friend_request' student.id %}">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-outline-primary">
+            Send Friend Request
+        </button>
+
+    </form>
+
+{% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+            <p>No students available.</p>
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'friends_list' %}"
+       class="btn btn-outline-secondary mt-4">
+        Manage Friends
+    </a>
+
+</div>
+{% endblock content %}

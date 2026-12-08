@@ -70,9 +70,9 @@ class CustomUser(AbstractUser):
         ("Weight Lifting", "Weight Lifting"),
         ("Wrestling", "Wrestling"),
         ("Yoga", "Yoga"),
-        
+
     ]
-    
+
     MINORS = [
         ("African-American Studies", "African-American Studies"),
         ("Big Data Analytics", "Big Data Analytics"),
@@ -181,8 +181,8 @@ class CustomUser(AbstractUser):
     ]
 
 
-    
-    
+
+
     year = models.CharField(max_length=20, choices=YEARS, null=True)
     display_name = models.CharField(max_length=100)
     birthday = models.DateField(null=True)
@@ -193,8 +193,7 @@ class CustomUser(AbstractUser):
     bio = models.CharField(max_length=150, null=True)
     minor = models.JSONField(default=list, blank=True)
     certificate = models.JSONField(default=list, blank=True)
-    profile_pic = models.ImageField(upload_to="profile_pics/", null=True, blank=True, default="/defaults/profile_pic_default.png")
-
+    profile_pic = models.ImageField(upload_to="profile_pics/", null=True, blank=True, default="defaults/profile_pic_default.png")
     def clean(self):
         super().clean()
         if self.major and not self.major_type:
