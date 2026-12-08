@@ -33,7 +33,8 @@ class SignUpView(CreateView):
                 return render(self.request, "registration/age_too_young.html")
 
        
-       
+        response = super().form_valid(form) #save new user 
+        login(self.request, self.object)
         #return render(self.request, "registration/finish_acc_setup.html")
         
         return response #login page redirect
