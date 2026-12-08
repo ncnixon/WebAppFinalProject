@@ -17,7 +17,7 @@
     <p>No users have marked themselves as going.</p>
 {% endfor %}
 
-{% if object.event_host.pk != request.user.pk and user_rsvp.signup != True %}
+{% if object.event_host.pk != request.user.pk and not user_rsvp %}
 <p>Are you going?</p>
 <form action="" method="post">{% csrf_token %}
     {{ form|crispy }}

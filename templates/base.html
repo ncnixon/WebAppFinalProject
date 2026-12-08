@@ -39,8 +39,8 @@
                         </a>
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink" id="event-dropdown">
-                            <li id="event-item"><a class="dropdown-item" href="{% url 'event_list' %}" >View Events</a></li>   
-                            <li id="event-item"><a class="dropdown-item" href="{% url 'event_create' %}" >Create Event</a></li>
+                            <li id="event-item"><a class="dropdown-item" href="{% url 'event_list' %}">View Events</a></li>
+                            <li id="event-item"><a class="dropdown-item" href="{% url 'event_create' %}">Create Event</a></li>
                             <li id="event-item"><a class="dropdown-item" href="#" >Manage Events</a></li>
                         </ul>
                     </div>
@@ -55,8 +55,8 @@
                         </a>
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink" id="people-dropdown">
-                            <li id="people-item"><a class="dropdown-item" href="#" >Find Friends</a></li>
-                            <li id="people-item"><a class="dropdown-item" href="{% url 'friends_list' %}" >Manage Friends</a></li>
+                            <li id="people-item"><a class="dropdown-item" href="{% url 'find_friends' %}">Find Friends</a></li>
+                            <li id="people-item"><a class="dropdown-item" href="{% url 'friends_list' %}">Manage Friends</a></li>
                             <!-- <li id="people-item"><a class="dropdown-item" href="#" >Manage Events</a></li> -->
                         </ul>
                     </div>
@@ -87,7 +87,7 @@
                         <li>
                             <hr class="dropdown-divider">
                         </li>
-                        
+
                         <li>
                             <form method="post" action="{% url 'logout' %}"
                                 style="display:inline;">
