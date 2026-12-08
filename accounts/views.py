@@ -32,14 +32,16 @@ class SignUpView(CreateView):
             if age < 16:
                 return render(self.request, "registration/age_too_young.html")
 
-       
-       
+
+
         #return render(self.request, "registration/finish_acc_setup.html")
-        
-        return response #login page redirect
+
+        response = super().form_valid(form)
+        login(self.request, self.object)
+        return response
 
 #only registered users can access profile page
-@login_required 
+@login_required
 # Retrieve an existing profile without creating a new one.
 def student_profile(request):
     profile = StudentProfile.objects.filter(
@@ -72,7 +74,7 @@ def finish_acc_setup(request):
     if request.method == "POST":
         form = CustomUserChangeForm(request.POST, request.FILES, instance=request.user)
 
-        if form.is_valid(): 
+        if form.is_valid():
             stuff = form.save(commit=False)
             stuff.user = request.user
             stuff.save()
@@ -339,5 +341,3 @@ def remove_friend(request, connection_id):
 
     messages.success(request, "Friend removed.")
     return redirect("friends_list")
-
-

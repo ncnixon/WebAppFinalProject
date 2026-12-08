@@ -50,6 +50,7 @@ class SignupPageTests(TestCase):
                 "password1": "testpass123",
                 "password2": "testpass123",
             },
+            follow=True,
         )
 
         self.assertEqual(response.status_code, 200)
