@@ -9,6 +9,10 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView
 from .forms import TutoringHourForm
 from .models import TAProfile
+from accounts.models import StudentProfile, Connection
+from events.models import Event
+from django.db.models import Q
+from django.utils import timezone
 
 
 
@@ -22,7 +26,7 @@ class HomePageView(TemplateView):
         #renders in HTML
         context["tutoring_hours"] = (
             TutoringHour.objects
-            .select_related("ta", "ta__user") #TA & User retrieval 
+            .select_related("ta", "ta__user") #TA & User retrieval
             .prefetch_related("ta__courses") #Each TA course
             .all() #every tutoring hour record
         )
@@ -33,7 +37,47 @@ class HomePageView(TemplateView):
                 user=self.request.user
             ).exists()
         )
+
+        if self.request.user.is_authenticated:
+            profile = StudentProfile.objects.filter(
+                user=self.request.user
+            ).first()
+
+            context["friend_count"] = 0
+            context["pending_count"] = 0
+            context["dashboard_friends"] = []
+
+            if profile:
+                connections = Connection.objects.filter(
+                    Q(sender=profile) | Q(receiver=profile),
+                    status=Connection.Status.ACCEPTED
+                ).select_related("sender__user", "receiver__user")
+
+                context["friend_count"] = connections.count()
+
+                context["dashboard_friends"] = [
+                    connection.receiver
+                    if connection.sender == profile
+                    else connection.sender
+                    for connection in connections[:4]
+                ]
+
+                context["pending_count"] = Connection.objects.filter(
+                    receiver=profile,
+                    status=Connection.Status.PENDING
+                ).count()
+
+            context["upcoming_events"] = Event.objects.filter(
+                private=False,
+                start_date_time__gte=timezone.now()
+            ).order_by("start_date_time")[:3]
+
+            context["my_event_count"] = Event.objects.filter(
+                event_host=self.request.user
+            ).count()
+
         return context
+
 
 # retrieve a specific TA profile and make it available
 class TAProfileDetailView(DetailView):
@@ -64,4 +108,3 @@ class TutoringHourCreateView(LoginRequiredMixin, CreateView):
         )
 
         return super().form_valid(form)
-
