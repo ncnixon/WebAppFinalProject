@@ -8,6 +8,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css" />
 
 <style>
+
+    #profileForm {
+    width: 100%;
+    max-width: 650px;
+    align-items: stretch;
+}
+
     /* profile view stuff */
     .cropper-view-box {
         border-radius: 50%;
@@ -57,20 +64,20 @@
     {# stuff to test if things are being passed correctly <p style="color: red;">DB Check: user {{ request.user }} email {{ request.user.email }} | username {{ request.user.username }} | name {{ request.user.display_name }} | major type {{ request.user.major_type }}| major {{ request.user.major }}| year {{ request.user.year }} | bio{{ request.user.bio }} | interests{{ request.user.interests }} {{ form.is_bound }}</p> #}
 
     <div class="row justify-content-center">
-        
+
         <div style="text-align: center; margin-top: 50px; margin-bottom: 20px; font-size: 50px; font-family: Quicksand;">
             <a>Edit your profile</a>
         </div>
-        
+
         <form method="post" enctype="multipart/form-data" class="text-box" id="profileForm">
             {% csrf_token %}
-            
+
             <div class="row justify-content-center">
-                <div class="col-md-6">
+                <div class="col-12">
 
                     <div class="text-center mb-4">
                         <label for="imageInput" class="form-label fw-bold">Profile Picture</label>
-                        
+
                         <div class="circular-preview" id="previewCircle">
                             {% if request.user.profile_pic %}
                                 <img src="{{ request.user.profile_pic.url }}" alt="Profile Picture" class="existing-avatar">
@@ -80,7 +87,7 @@
                         </div>
 
                         <input type="file" name="profile_pic" id="imageInput" accept="image/*" class="form-control mb-2">
-                    
+
                         <div class="crop-container" id="cropContainer">
                             <img id="imageToCrop" style="max-width: 100%; display: block;">
                         </div>
@@ -109,7 +116,7 @@
                         <div class="col-md-6">
                             {{ form.major_type|as_crispy_field }}
                         </div>
-                        
+
                         <div class="col-md-6">
                             {{ form.major|as_crispy_field }}
                         </div>
@@ -119,7 +126,7 @@
                         <div class="col-md-6">
                             {{ form.minor|as_crispy_field }}
                         </div>
-                        
+
                         <div class="col-md-6">
                             {{ form.certificate|as_crispy_field }}
                         </div>
@@ -136,7 +143,7 @@
                     <button class="btn btn-success w-100" type="submit" id="signup-btn">Save Changes</button>
                 </div>
             </div>
-            
+
         </form>
     </div>
 </div>
