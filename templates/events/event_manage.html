@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}My Events{% endblock title %}
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+        
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 20px; font-size: 50px; font-family: Quicksand;">
+            <a>My Events</a>
+        </div>
+
+        {% if user.is_authenticated %}
+            <p><a href="{% url 'event_create' %}">Host New Event</a></p>
+        {% endif %}
+
+        {% for event in event_list %}
+        {% if event.event_host == request.user %}
+        <div class="card">
+            <div class="card-header">
+                <span class="fw-bold">
+                    <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
+                </span>
+                <span class="text-muted">When: {{ event.start_date_time }} to {{ event.end_date_time }} | Where: {{ event.location }}</span>
+            </div>
+            <div class="card-body">
+                {{ event.description }}
+            </div>
+        </div>
+        <br />
+        {% endif %}
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock content %}

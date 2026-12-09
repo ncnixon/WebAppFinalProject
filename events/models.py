@@ -5,7 +5,8 @@ from django.utils import timezone
 
 class Event(models.Model):
     title = models.CharField(max_length=100)
-    date_time = models.DateTimeField()
+    start_date_time = models.DateTimeField(default=timezone.now)
+    end_date_time = models.DateTimeField(default=timezone.now)
     location = models.CharField(max_length=100)
     description = models.TextField(max_length=250)
     private = models.BooleanField(default=False)
