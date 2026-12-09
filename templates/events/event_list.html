@@ -29,7 +29,7 @@
                     <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
                 </span>
                 <span class="text-muted">Hosted by {{ event.event_host }} |
-                    {{ event.date_time }} | {{ event.location }}</span>
+                    {{ event.start_date_time }} to {{ event.end_date_time }} | {{ event.location }}</span>
             </div>
             <div class="card-body">
                 {{ event.description }}
