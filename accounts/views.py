@@ -79,6 +79,7 @@ def finish_acc_setup(request):
             stuff.user = request.user
             stuff.save()
             form.save()#_m2m()
+
             StudentProfile.objects.get_or_create(
                 user=request.user,
                 defaults={
@@ -87,6 +88,7 @@ def finish_acc_setup(request):
                     "bio": request.user.bio or "",
                 }
             )
+
             messages.success(request, "Your profile was saved successfully!")
             return redirect("home")
     else:
