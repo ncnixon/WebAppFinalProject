@@ -46,7 +46,7 @@
                     </div>
                 </li>
                 <li class="nav-item" id="nav-main-menu-item">
-                    {% url '#' as people_url %}
+                    {% url 'find_friends' as people_url %}
                     {% url 'friends_list' as peoples_url %}
                     <!-- <a class="nav-link active" href="{{ people_url }}" {% if request.path == people_url %}aria-current="page"{% endif %}>People</a> -->
                      <div class="dropdown">
