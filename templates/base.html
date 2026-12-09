@@ -30,10 +30,11 @@
                     <a class="nav-link active" href="{{ home_url }}" {% if request.path == home_url %}aria-current="page"{% endif %}>Home</a>
                 </li>
                 <li class="nav-item" id="nav-main-menu-item">
-                    {% url '#' as events_url %}
+                    {% url 'event_list' as events_url %}
+                    {% url 'event_create' as event_url %}
                     <!-- <a class="nav-link active" href="{{ events_url }}" {% if request.path == events_url %}aria-current="page"{% endif %}>Events</a> -->
                      <div class="dropdown">
-                        <a class="nav-link active dropdown-toggle" href="{{ events_url }}" {% if request.path == events_url %}aria-current="page"{% endif %} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link active dropdown-toggle" href="{{ events_url }}" {% if request.path == events_url or request.path == event_url %}aria-current="page"{% endif %} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                             Events
                         </a>
 
@@ -46,15 +47,16 @@
                 </li>
                 <li class="nav-item" id="nav-main-menu-item">
                     {% url '#' as people_url %}
+                    {% url 'friends_list' as peoples_url %}
                     <!-- <a class="nav-link active" href="{{ people_url }}" {% if request.path == people_url %}aria-current="page"{% endif %}>People</a> -->
                      <div class="dropdown">
-                        <a class="nav-link active dropdown-toggle" href="{{ people_url }}" {% if request.path == people_url %}aria-current="page"{% endif %} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link active dropdown-toggle" href="{{ people_url }}" {% if request.path == people_url or request.path == peoples_url %}aria-current="page"{% endif %} role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                             People
                         </a>
 
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink" id="people-dropdown">
-                            <li id="people-item"><a class="dropdown-item" href="#" >Find Friends</a></li>
-                            <li id="people-item"><a class="dropdown-item" href="{% url 'friends_list' %}" >Manage Friends</a></li>
+                            <li id="people-item"><a class="dropdown-item" href="{% url 'find_friends' %}">Find Friends</a></li>
+                            <li id="people-item"><a class="dropdown-item" href="{% url 'friends_list' %}">Manage Friends</a></li>
                             <!-- <li id="people-item"><a class="dropdown-item" href="#" >Manage Events</a></li> -->
                         </ul>
                     </div>
@@ -85,7 +87,7 @@
                         <li>
                             <hr class="dropdown-divider">
                         </li>
-                        
+
                         <li>
                             <form method="post" action="{% url 'logout' %}"
                                 style="display:inline;">

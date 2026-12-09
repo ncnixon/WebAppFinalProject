@@ -1,5 +1,5 @@
 from django.urls import path, include
-from .views import SignUpView, student_profile, finish_acc_setup, friends_list, send_friend_request,accept_friend_request, decline_friend_request, withdraw_friend_request, remove_friend
+from .views import SignUpView, student_profile, finish_acc_setup, friends_list, send_friend_request,accept_friend_request, decline_friend_request, withdraw_friend_request, remove_friend, find_friends
 
 
 urlpatterns = [
@@ -34,4 +34,12 @@ urlpatterns = [
         remove_friend,
         name="remove_friend"
     ),
+
+    path("friends_list/",
+         friends_list,
+         name="friends_list"),
+
+    path("find_friends/",
+         find_friends,
+         name="find_friends"),
 ]
