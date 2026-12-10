@@ -44,6 +44,12 @@ class SignUpView(CreateView):
         login(self.request, self.object)
         return response
 
+
+@login_required
+def view_profile(request):
+    return render(request, "registration/view_profile.html")
+
+
 #only registered users can access profile page
 @login_required
 # Retrieve an existing profile without creating a new one.
