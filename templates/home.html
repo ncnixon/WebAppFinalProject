@@ -41,7 +41,7 @@
                     <h2>{{ friend_count }}</h2>
                     <p>My Friends</p>
                     <a href="{% url 'friends_list' %}"
-                       class="btn btn-outline-secondary btn-sm">
+                       class="btn btn-outline-secondary btn-sm" id="home-btn-second">
                         Manage Friends
                     </a>
                 </div>
@@ -54,7 +54,7 @@
                     <h2>{{ pending_count }}</h2>
                     <p>Incoming Friend Requests</p>
                     <a href="{% url 'friends_list' %}"
-                       class="btn btn-outline-secondary btn-sm">
+                       class="btn btn-outline-secondary btn-sm" id="home-btn-second">
                         View Requests
                     </a>
                 </div>
@@ -67,7 +67,7 @@
                     <h2>{{ my_event_count }}</h2>
                     <p>Events Hosted</p>
                     <a href="{% url 'event_create' %}"
-                       class="btn btn-outline-secondary btn-sm">
+                       class="btn btn-outline-secondary btn-sm" id="home-btn-second">
                         Host an Event
                     </a>
                 </div>
@@ -117,7 +117,7 @@
                     {% endfor %}
 
                     <a href="{% url 'find_friends' %}"
-                       class="btn btn-outline-primary btn-sm">
+                       class="btn btn-outline-primary btn-sm" id="home-btn-maroon">
                         Find Friends
                     </a>
 
@@ -152,7 +152,7 @@
                     {% endfor %}
 
                     <a href="{% url 'event_list' %}"
-                       class="btn btn-outline-primary btn-sm">
+                       class="btn btn-outline-primary btn-sm" id="home-btn-maroon">
                         Browse Events
                     </a>
 
@@ -171,17 +171,17 @@
             <div class="d-flex flex-wrap gap-2">
 
                 <a href="{% url 'find_friends' %}"
-                   class="btn btn-outline-primary">
+                   class="btn btn-outline-primary" id="home-btn-maroon">
                     Find Friends
                 </a>
 
                 <a href="{% url 'event_create' %}"
-                   class="btn btn-outline-primary">
+                   class="btn btn-outline-primary" id="home-btn-maroon">
                     Host an Event
                 </a>
 
                 <a href="{% url 'finish_acc_setup' %}"
-                   class="btn btn-outline-secondary">
+                   class="btn btn-outline-secondary" id="home-btn-second">
                     Edit Profile
                 </a>
 
@@ -200,6 +200,7 @@
             <a href="{% url 'signup' %}">Create an Account</a>
         </div>
     </div>
+    <h2 id="header-2-home">Why Choose OnlyFriends?</h2>
     <div class="perk-cards">
         <ul id="promotions">
             <li id="num1">

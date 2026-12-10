@@ -10,7 +10,7 @@
     {% if user.is_authenticated %}
         <div class="row justify-content-center">
             <div class="col-md-6 text-center">
-                <a href="{% url 'event_create' %}" class="btn btn-success" id="login-btn" style="margin-bottom: 50px;">Host a new event</a>
+                <a href="{% url 'event_create' %}" class="btn btn-success" id="login-btn" style="margin-bottom: 50px;">Host a New Event</a>
             </div>
         </div>
     {% endif %}
@@ -19,17 +19,18 @@
 
     <div class="row">
         <!-- left column - public events -->
-        <div class="col-md-6">
+        <div style="margin-right: 0;">
             <p style="text-align: left; margin-top: 20px; margin-bottom: 20px; font-size: 30px; font-family: Quicksand; font-weight: semi-bold">
-                Current public events
+                Current Public Events
             </p>
-
+            <div style= "display: flex; flex-wrap: wrap; flex-direction: row; margin: 0;">
             {% for event in event_list %}
                 {% if not event.private %}
-                    <div class="card mb-3">
+                    <div class="card mb-3" style="max-width: 45%;">
+                        
                         <div class="card-header">
                             <p class="fw-bold" style="font-size: 30px; text-decoration: underline">
-                                <a href="{{ event.get_absolute_url }}" class="events-link">{{ event.title }}</a>
+                                <a href="{{ event.get_absolute_url }}" class="events-link" id="event-links">{{ event.title }}</a>
                             </p>
                                                     
                             <p class="text-muted" style="margin-bottom: 3px">Hosted by:</p> 
@@ -77,6 +78,7 @@
                             {% endif %}
                         </div>
                     </div>
+                    </div>
                 {% endif %}
             {% empty %}
                 <p>No public events available.</p>
@@ -84,7 +86,7 @@
         </div>
 
         <!-- right column - private events or login prompt -->
-        <div class="col-md-6">
+        <!-- <div class="col-md-6">
             {% if user.is_authenticated %}
                 <p style="text-align: left; margin-top: 20px; margin-bottom: 20px; font-size: 30px; font-family: Quicksand;">
                     Your private events
@@ -107,9 +109,9 @@
                                             {% if user.profile_pic %}
                                                 <img src="{{ event.event_host.profile_pic.url }}" alt="{{ user.display_name }}" 
                                                     style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
-                                            {% else %}
+                                            {% else %} -->
                                                 <!-- Fallback default avatar -->
-                                                <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc;"></div>
+                                                <!-- <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc;"></div>
                                             {% endif %}
                                         </div>
 
@@ -160,5 +162,5 @@
             {% endif %}
         </div>
     </div>
-</div>
+</div> -->
 {% endblock content %}
