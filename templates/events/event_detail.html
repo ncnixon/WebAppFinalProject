@@ -6,6 +6,10 @@
 {% block content %}
 <div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
         <a href="{% url 'event_list' %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to events </a>
+<div class="event-entry">
+    <h1>{{ object.title }}</h1>
+    <h4>Host: {{ object.event_host }} | When: {{ object.start_date_time }} to {{ object.end_date_time }} | Location: {{ object.location }}</h4>
+    <p>{{ object.description }}</p>
 </div>
 
 

@@ -82,3 +82,7 @@ class EventUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def test_func(self):
         obj = self.get_object()
         return obj.event_host == self.request.user
+
+class EventManageView(LoginRequiredMixin, ListView):
+    model = Event
+    template_name = "events/event_manage.html"
