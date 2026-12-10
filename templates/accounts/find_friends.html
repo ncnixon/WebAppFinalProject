@@ -14,7 +14,19 @@
 
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
-                <div class="card-body">
+                <div class="card-body text-center">
+
+                    {% if student.user.profile_pic %}
+                        <img src="{{ student.user.profile_pic.url }}"
+                            alt="{{ student.display_name }}"
+                            class="rounded-circle mb-3"
+                            style="width: 100px; height: 100px; object-fit: cover;">
+                    {% else %}
+                        <img src="/media/defaults/profile_pic_default.png"
+                            alt="Default profile picture"
+                            class="rounded-circle mb-3"
+                            style="width: 100px; height: 100px; object-fit: cover;">
+                    {% endif %}
 
                     <h5 class="card-title">
                         {{ student.display_name }}

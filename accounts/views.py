@@ -12,6 +12,10 @@ from django.db.models import Q
 from django.contrib import messages
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
+from accounts.models import StudentProfile, Connection
+from events.models import Event
+from django.db.models import Q
+from django.utils import timezone
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
@@ -158,7 +162,7 @@ def send_friend_request(request, profile_id): #profile_id is user being added
 
     if current_profile == target_profile:
         messages.error(request, "you cannot send yourself a friend request.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     #Blocked profile requests = denial
     is_blocked = Block.objects.filter(
@@ -168,14 +172,14 @@ def send_friend_request(request, profile_id): #profile_id is user being added
 
     if is_blocked:
         messages.error(request, "Unable to send friend request.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     existing_connection = Connection.objects.filter(
         Q(sender=current_profile, receiver=target_profile) |
         Q(sender=target_profile, receiver=current_profile)
     ).first()
 
-    #create pending friend request in database, send back to friends list
+    # Create pending friend request and return to Find Friends
     if existing_connection is None:
         Connection.objects.create(
             sender=current_profile,
@@ -183,16 +187,16 @@ def send_friend_request(request, profile_id): #profile_id is user being added
             status=Connection.Status.PENDING
         )
         messages.success(request, "Friend request sent!")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     #no duplicate requests!
     if existing_connection.status == Connection.Status.PENDING:
         messages.info(request, "A friend request is already pending.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     if existing_connection.status == Connection.Status.ACCEPTED:
         messages.info(request, "You are already friends.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
 
     #prevent multiple friend requests if REJECTED less than 7 days old.
@@ -200,15 +204,15 @@ def send_friend_request(request, profile_id): #profile_id is user being added
 
     if existing_connection.status == Connection.Status.REJECTED and time_elapsed < timedelta(days=7):
         messages.error(request, "Unable to send friend request at this time.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     if existing_connection.status == Connection.Status.WITHDRAWN and time_elapsed < timedelta(days=1):
         messages.error(request, "Unable to send friend request at this time.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     if existing_connection.status == Connection.Status.DISCONNECTED and time_elapsed < timedelta(days=7):
         messages.error(request, "Unable to send friend request at this time.")
-        return redirect("friends_list")
+        return redirect("find_friends")
 
     existing_connection.sender = current_profile
     existing_connection.receiver = target_profile
@@ -216,7 +220,7 @@ def send_friend_request(request, profile_id): #profile_id is user being added
     existing_connection.save()
 
     messages.success(request, "Friend request sent!")
-    return redirect("friends_list")
+    return redirect("find_friends")
 
 
 @login_required
