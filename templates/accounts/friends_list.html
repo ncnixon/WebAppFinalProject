@@ -40,15 +40,32 @@
         </h2>
 
 {% for friend in friends %}
-    <p>{{ friend.profile.display_name }}</p>
+    <div class="d-flex align-items-center flex-wrap gap-3 mb-3 pb-2 border-bottom">
 
-    <form method="POST" action="{% url 'remove_friend' friend.connection_id %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-outline-danger btn-sm">
-    Remove Friend
-        </button>
-    </form>
+        {% if friend.profile.user.profile_pic %}
+            <img src="{{ friend.profile.user.profile_pic.url }}"
+                 alt="{{ friend.profile.display_name }}"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% else %}
+            <img src="/media/defaults/profile_pic_default.png"
+                 alt="Default profile picture"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% endif %}
 
+        <span>{{ friend.profile.display_name }}</span>
+
+        <form method="POST"
+              class="ms-auto"
+              action="{% url 'remove_friend' friend.connection_id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger btn-sm">
+                Remove Friend
+            </button>
+        </form>
+
+    </div>
 {% empty %}
     <p>You haven't added any friends yet.</p>
 
@@ -64,23 +81,41 @@
             Incoming Friend Requests ({{ incoming_requests|length }})
         </h2>
 
-{% for connection in incoming_requests %}
-    <p>{{ connection.sender.display_name }}</p>
+    {% for connection in incoming_requests %}
+    <div class="d-flex align-items-center flex-wrap gap-3 mb-3 pb-2 border-bottom">
 
-    <form method="POST" action="{% url 'accept_friend_request' connection.id %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-success btn-sm">
-    Accept
-        </button>
-    </form>
+        {% if connection.sender.user.profile_pic %}
+            <img src="{{ connection.sender.user.profile_pic.url }}"
+                 alt="{{ connection.sender.display_name }}"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% else %}
+            <img src="/media/defaults/profile_pic_default.png"
+                 alt="Default profile picture"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% endif %}
 
-    <form method="POST" action="{% url 'decline_friend_request' connection.id %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-outline-danger btn-sm">
-    Decline
-        </button>
-    </form>
+        <span>{{ connection.sender.display_name }}</span>
 
+        <div class="d-flex gap-2 ms-auto">
+
+            <form method="POST" action="{% url 'accept_friend_request' connection.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success btn-sm">
+                    Accept
+                </button>
+            </form>
+
+            <form method="POST" action="{% url 'decline_friend_request' connection.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    Decline
+                </button>
+            </form>
+
+        </div>
+    </div>
 {% empty %}
     <p>No incoming friend requests.</p>
 {% endfor %}
@@ -98,14 +133,32 @@
 
 
 {% for connection in outgoing_requests %}
-    <p>{{ connection.receiver.display_name }}</p>
+    <div class="d-flex align-items-center flex-wrap gap-3 mb-3 pb-2 border-bottom">
 
-    <form method="POST" action="{% url 'withdraw_friend_request' connection.id %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-outline-secondary btn-sm">
-    Withdraw
-        </button>
-    </form>
+        {% if connection.receiver.user.profile_pic %}
+            <img src="{{ connection.receiver.user.profile_pic.url }}"
+                 alt="{{ connection.receiver.display_name }}"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% else %}
+            <img src="/media/defaults/profile_pic_default.png"
+                 alt="Default profile picture"
+                 class="rounded-circle"
+                 style="width: 50px; height: 50px; object-fit: cover;">
+        {% endif %}
+
+        <span>{{ connection.receiver.display_name }}</span>
+
+        <form method="POST"
+              class="ms-auto"
+              action="{% url 'withdraw_friend_request' connection.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                Withdraw
+            </button>
+        </form>
+
+    </div>
 
 {% empty %}
     <p>No outgoing friend requests.</p>

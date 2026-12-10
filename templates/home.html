@@ -5,85 +5,192 @@
 {% block content %}
 
 {% if user.is_authenticated %}
-    <div class="row">
-        
-        <div style="flex: 1">
-            <div style="margin-top: 20px">
-                {% if user.profile_pic %}
-                    <img src="{{ user.profile_pic.url }}" alt="{{ user.display_name }}" 
-                        style="width: 250px; height: 250px; border-radius: 50%; object-fit: cover;">
-                {% else %}
-                    <!-- Fallback default avatar -->
-                    <div style="width: 250px; height: 250px; border-radius: 50%; background: #ccc;"></div>
-                {% endif %}
-            </div>
-        </div>
 
-        <div style="flex: 6">
-            <div style="text-align: left; margin-left: 50px; margin-top: 45px; font-size: 70px; font-family: Quicksand; font-weight: semibold;">
-                <a>{{ user.display_name }}</a>
-            </div>
+<div class="container py-4">
 
-            <div style="text-align: left; margin-left: 50px; margin-top: 5px; margin-bottom: 50px; font-size: 25px; font-family: Quicksand;">
-                <p>@{{ user.username }}</p>
-                <p>{{ user.email }}</p>
-            </div>
+    <!-- Welcome section -->
+    <div class="d-flex align-items-center gap-3 mb-4">
 
-        </div>
+        {% if user.profile_pic %}
+            <img src="{{ user.profile_pic.url }}"
+                 alt="{{ user.display_name }}"
+                 class="rounded-circle"
+                 style="width: 90px; height: 90px; object-fit: cover;">
+        {% else %}
+            <img src="/media/defaults/profile_pic_default.png"
+                 alt="Default profile picture"
+                 class="rounded-circle"
+                 style="width: 90px; height: 90px; object-fit: cover;">
+        {% endif %}
 
-
-    </div>
-    
-    
-
-    <div class="row" style="display: flex; gap: 40px; margin-left: 50px;">
-        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
-            <p>Degree: {{ user.major_type }} in {{ user.major }}</p>
-            <p>Minor(s): {{ user.minor| join:", "  }}</p>
-            <p>Certificate(s): {{ user.certificate| join:", "  }}</p>
-
-        </div>
-
-        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
-            <p>Birthday: {{ user.birthday }} 🎂</p>
-            <p>Year: {{ user.year }}</p>
-        </div>
-    </div>
-    
-    <div class="row" style="display: flex; gap: 40px; margin-left: 50px;">
-        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
-            <p>Interests: {{ user.interests| join:", " }}</p>
-        </div>
-
-
-        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
-            <h5 class="card-header" style="text-align: center; background-color: var(--light-orange); border: 2px solid var(--maroon); font-family: Quicksand;">Bio:</h5>
-            
-            <div class="card-body" style="text-align: center; border: 2px solid var(--maroon)">
-                <p class="card-text">
-                    {{ user.bio }}
-                </p>
-            </div>
+        <div>
+            <h1>Welcome back, {{ user.display_name|default:user.username }}!</h1>
+            <p class="text-muted mb-0">
+                Connect with students and discover what's happening on campus.
+            </p>
         </div>
 
     </div>
 
-    <form action="{% url 'logout' %}" method="post" style="padding-bottom: 2rem">
-        {% csrf_token %}
-        <div style="text-align: center; margin-top: 20px;">
-            <button type="submit" style="background-color: #fdf1d8; color: #082434; border-color: #082434;">Log Out</button> |
+    <!-- Dashboard statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100">
+                <div class="card-body">
+                    <h2>{{ friend_count }}</h2>
+                    <p>My Friends</p>
+                    <a href="{% url 'friends_list' %}"
+                       class="btn btn-outline-secondary btn-sm">
+                        Manage Friends
+                    </a>
+                </div>
+            </div>
         </div>
-    </form>
 
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100">
+                <div class="card-body">
+                    <h2>{{ pending_count }}</h2>
+                    <p>Incoming Friend Requests</p>
+                    <a href="{% url 'friends_list' %}"
+                       class="btn btn-outline-secondary btn-sm">
+                        View Requests
+                    </a>
+                </div>
+            </div>
+        </div>
 
-    <div style="text-align: center; margin-top: 20px; padding-bottom: 2rem;">
-        <a href="{% url 'finish_acc_setup' %}" class="btn" style="background-color: #fdf1d8; color: #082434; border-color: #082434;">
-            Edit Profile
-        </a>
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100">
+                <div class="card-body">
+                    <h2>{{ my_event_count }}</h2>
+                    <p>Events Hosted</p>
+                    <a href="{% url 'event_create' %}"
+                       class="btn btn-outline-secondary btn-sm">
+                        Host an Event
+                    </a>
+                </div>
+            </div>
+        </div>
+
     </div>
 
+    <!-- Friends and events -->
+    <div class="row g-3 mb-4">
 
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
 
+                    <h2 class="h4 mb-3">Your Friends</h2>
+
+                    {% for friend in dashboard_friends %}
+
+                        <div class="d-flex align-items-center gap-3 mb-3">
+
+                            {% if friend.user.profile_pic %}
+                                <img src="{{ friend.user.profile_pic.url }}"
+                                     alt="{{ friend.display_name }}"
+                                     class="rounded-circle"
+                                     style="width: 50px; height: 50px; object-fit: cover;">
+                            {% else %}
+                                <img src="/media/defaults/profile_pic_default.png"
+                                     alt="Default profile picture"
+                                     class="rounded-circle"
+                                     style="width: 50px; height: 50px; object-fit: cover;">
+                            {% endif %}
+
+                            <div>
+                                <strong>{{ friend.display_name }}</strong>
+                                <div class="text-muted small">
+                                    {{ friend.major }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+                        <p class="text-muted">
+                            Start connecting with other students!
+                        </p>
+                    {% endfor %}
+
+                    <a href="{% url 'find_friends' %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Find Friends
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h2 class="h4 mb-3">Upcoming Events</h2>
+
+                    {% for event in upcoming_events %}
+
+                        <div class="border-bottom pb-2 mb-3">
+                            <a href="{{ event.get_absolute_url }}">
+                                <strong>{{ event.title }}</strong>
+                            </a>
+
+                            <div class="text-muted small">
+                                {{ event.start_date_time|date:"M j, Y - g:i A" }}
+                            </div>
+
+                            <div>{{ event.location }}</div>
+                        </div>
+
+                    {% empty %}
+                        <p class="text-muted">
+                            No upcoming public events.
+                        </p>
+                    {% endfor %}
+
+                    <a href="{% url 'event_list' %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Browse Events
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick actions -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h2 class="h4 mb-3">Get Connected</h2>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="{% url 'find_friends' %}"
+                   class="btn btn-outline-primary">
+                    Find Friends
+                </a>
+
+                <a href="{% url 'event_create' %}"
+                   class="btn btn-outline-primary">
+                    Host an Event
+                </a>
+
+                <a href="{% url 'finish_acc_setup' %}"
+                   class="btn btn-outline-secondary">
+                    Edit Profile
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
 {% else %}
     <div class="hero-section">
         <h1 id="hero-title">Welcome to OnlyFriends!</h1>

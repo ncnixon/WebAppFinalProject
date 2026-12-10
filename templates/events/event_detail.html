@@ -4,30 +4,118 @@
 {% block title %}{{ object.title }}{% endblock title %}
 
 {% block content %}
+<div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
+        <a href="{% url 'event_list' %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to events </a>
 <div class="event-entry">
     <h1>{{ object.title }}</h1>
     <h4>Host: {{ object.event_host }} | When: {{ object.start_date_time }} to {{ object.end_date_time }} | Location: {{ object.location }}</h4>
     <p>{{ object.description }}</p>
 </div>
 
-<h4>RSVP List:</h4>
-{% for rsvp in attending_rsvps %}
-    <p>{{ rsvp.signup_user.username }} is going.</p>
-{% empty %}
-    <p>No users have marked themselves as going.</p>
-{% endfor %}
+
+<div class="event-entry" style="text-align: center;">
+    <h1 style="font-size: 60px;">{{ object.title }}</h1>
+
+    <div class="d-flex justify-content-center gap-2">
+        <div style="font-family: quicksand; font-size: 45px; margin-top: 10px; margin-right: 15px;">
+            Hosted By:     
+        </div>
+        
+        <div style="margin-bottom: 18px;">
+            {% if user.profile_pic %}
+                <img src="{{ event.event_host.profile_pic.url }}" alt="{{ user.display_name }}" 
+                    style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover;">
+            {% else %}
+                <div style="width: 90px; height: 90px; border-radius: 50%; background: #ccc;"></div>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: -10px;">
+            <span style="font-size: 50px; font-weight: semi-bold; margin-left: 15px;">{{ event.event_host.display_name }}</span>
+            <p class="text-muted" style="font-size: 15px">   @{{ event.event_host.username }}</p> 
+        </div>
+    </div>
+    <a style="font-size: 25px; font-weight: bold">Date: {{ object.date_time }}</a>
+    <a style="font-size: 25px; font-weight: bold; margin-left: 20px; margin-right: 20px;"> | </a>
+    <a style="font-size: 25px; font-weight: bold">Location: {{ object.location}}</a>
+
+
+
+
+    <div class="row justify-content-center align-items-start">
+
+    <div class="col-md-4 col-lg-3">
+        <div class="card mb-3" style="width: 100%; max-width: 340px; margin-top: 30px">
+            <p style="font-size: 30px; text-align: center;">
+                <a>RSVP List:</a>
+            </p>
+
+            <div>
+                {% if attending_rsvps %}
+                    <ul style="text-align: left; padding-left: 1.5rem; margin-bottom: 12px;">
+                        {% for rsvp in attending_rsvps %}
+                            <li {% if forloop.counter > 5 %}class="extra-attendee" style="display: none;"{% endif %}>
+                                <span style="font-size: 18px; font-family: quicksand; font-weight: bold;">
+                                    {{ rsvp.signup_user.display_name }}
+                                </span>
+                                <span style="font-size: 15px; font-family: quicksand; font-weight: 600;">
+                                    @{{ rsvp.signup_user.username }}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if attending_rsvps|length > 5 %}
+                        <div style="text-align: center; margin-bottom: 12px;">
+                            <button type="button" onclick="toggleAttendees(this)" class="btn btn-sm btn-outline-primary">
+                                View all attendees
+                            </button>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p style="text-align: center;">No users have marked themselves as going.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <script>
+            function toggleAttendees(btn) {
+                const card = btn.closest('.card');
+                const extraAttendees = card.querySelectorAll('.extra-attendee');
+                const isHidden = extraAttendees[0].style.display === 'none';
+
+                extraAttendees.forEach(item => {
+                    item.style.display = isHidden ? 'list-item' : 'none';
+                });
+
+                btn.textContent = isHidden ? 'Show less' : 'View all attendees';
+            }
+        </script>
+    </div>
+
+    <div class="col-md-8 col-lg-6 card" style="margin-top: 30px">
+        <p style="text-align: left; font-family: quicksand; font-size: 25px;">
+            {{ object.description }}
+        </p>
+    </div>
+
+
+</div>
 
 {% if object.event_host.pk != request.user.pk and not user_rsvp %}
-<p>Are you going?</p>
+<a>Are you going?</a>
 <form action="" method="post">{% csrf_token %}
     {{ form|crispy }}
-    <button class="btn btn-success ms-2" type="submit">Save</button>
+    <button class="btn btn-success ms-2" type="submit">RSVP Yes</button>
 </form>
 {% endif %}
 
 {% if object.event_host.pk == request.user.pk %}
-<p><a href="{% url 'event_update' object.pk %}">Edit</a> |
-    <a href="{% url 'event_delete' object.pk %}">Delete</a></p>
+<div class="justify-content-center" style="margin-top: 40px;">
+        <a href="{% url 'event_update' object.pk %}" class="btn btn-success" id="login-btn" style="margin-bottom: 20px;"> Edit event post</a>
+        <a href="{% url 'event_delete' object.pk %}" class="btn btn-success" id="login-btn" style="margin-bottom: 20px; margin-left: 20px;"> Delete event post </a>
+
+</div>
 {% endif %}
-<p>Go back to the <a href="{% url 'event_list' %}">event list</a>.</p>
+
 {% endblock content %}
