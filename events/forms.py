@@ -14,6 +14,10 @@ class EventForm(forms.ModelForm):
                 format='%Y-%m-%dT%H:%M', 
                 attrs={'type': 'datetime-local'},
             ),
+            'title': forms.TextInput(
+                attrs={'class': 'form-control w-50'}
+            ),
+
         }
 
         def clean(self):

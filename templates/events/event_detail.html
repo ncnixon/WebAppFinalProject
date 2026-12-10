@@ -6,22 +6,17 @@
 {% block content %}
 <div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
         <a href="{% url 'event_list' %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to events </a>
-<div class="event-entry">
-    <h1>{{ object.title }}</h1>
-    <h4>Host: {{ object.event_host }} | When: {{ object.start_date_time }} to {{ object.end_date_time }} | Location: {{ object.location }}</h4>
-    <p>{{ object.description }}</p>
 </div>
 
-
 <div class="event-entry" style="text-align: center;">
-    <h1 style="font-size: 60px;">{{ object.title }}</h1>
+    <h1 style="font-size: 60px; max-width: 80%; margin: 0 auto; text-align: center; overflow-wrap: break-word; margin-top: 10px;">{{ object.title }}</h1>
 
     <div class="d-flex justify-content-center gap-2">
-        <div style="font-family: quicksand; font-size: 45px; margin-top: 10px; margin-right: 15px;">
+        <div style="font-family: quicksand; font-size: 45px; margin-top: 20px; margin-right: 15px;">
             Hosted By:     
         </div>
         
-        <div style="margin-bottom: 18px;">
+        <div style="margin-top: 15px; margin-bottom: 18px;">
             {% if user.profile_pic %}
                 <img src="{{ event.event_host.profile_pic.url }}" alt="{{ user.display_name }}" 
                     style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover;">
@@ -30,16 +25,33 @@
             {% endif %}
         </div>
 
-        <div style="margin-top: -10px;">
+        <div style="margin-top: 10px;">
             <span style="font-size: 50px; font-weight: semi-bold; margin-left: 15px;">{{ event.event_host.display_name }}</span>
-            <p class="text-muted" style="font-size: 15px">   @{{ event.event_host.username }}</p> 
+            <p class="text-muted" style="font-size: 15px; margin-top: -5px">   @{{ event.event_host.username }}</p> 
         </div>
     </div>
-    <a style="font-size: 25px; font-weight: bold">Date: {{ object.date_time }}</a>
-    <a style="font-size: 25px; font-weight: bold; margin-left: 20px; margin-right: 20px;"> | </a>
-    <a style="font-size: 25px; font-weight: bold">Location: {{ object.location}}</a>
 
+    <div class="justify-content-center">
+        <div class="row justify-content-center">
+            <div class="col-auto">
+                <p style="font-size: 25px;">
+                    <a style="font-weight: semi-bold">From:</a>
+                    <a style="font-weight: bold">{{ object.start_date_time }}</a>
+                </p>
+                <p style="font-size: 25px;">
+                    <a style="font-weight: semi-bold">To:</a>
+                    <a style="font-weight: bold">{{ object.end_date_time }}</a>
+                </p>
+            </div>
 
+            <div class="col-auto" style="max-width: 500px">
+                <a style="font-size: 25px; font-weight: bold; margin-left: 20px; margin-right: 20px;"> | </a>
+                <a style="font-size: 25px; font-weight: semi-bold">Location:</a>
+                <a style="font-size: 25px; font-weight: bold">{{ object.location }}</a>
+            </div>
+        </div>
+    </div>
+    
 
 
     <div class="row justify-content-center align-items-start">
@@ -94,6 +106,9 @@
     </div>
 
     <div class="col-md-8 col-lg-6 card" style="margin-top: 30px">
+        <p style="font-size: 30px; text-align: center; font-family: quicksand; font-weight: 450; margin-bottom: 0px">
+                <a>Description:</a>
+            </p>
         <p style="text-align: left; font-family: quicksand; font-size: 25px;">
             {{ object.description }}
         </p>
@@ -102,11 +117,16 @@
 
 </div>
 
-{% if object.event_host.pk != request.user.pk and not user_rsvp %}
-<a>Are you going?</a>
-<form action="" method="post">{% csrf_token %}
-    {{ form|crispy }}
-    <button class="btn btn-success ms-2" type="submit">RSVP Yes</button>
+{% if object.event_host.pk != request.user.pk%}
+<form method="post">
+    {% csrf_token %}
+    {% if user_rsvp %}
+        <p>You RSVP'd Yes! See your name on the List.</p>
+        <button type="submit" class="btn btn-danger" id="rsvp-cancel-btn" style="margin-bottom: 40px;">Cancel RSVP</button>
+    {% else %}
+        <p>Are you going? RSVP! (Don't worry, you can remove it if plans change)</p>
+        <button type="submit" class="btn btn-success" id="rsvp-btn" style="margin-bottom: 40px;">RSVP</button>
+    {% endif %}
 </form>
 {% endif %}
 
