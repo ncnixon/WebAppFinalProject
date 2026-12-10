@@ -14,24 +14,6 @@
     Manage your connections and friend requests.
 </p>
 
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags }}{% endif %}"
-             role="alert">
-            {{ message }}
-        </div>
-    {% endfor %}
-{% endif %}
-
-<script>
-    setTimeout(function () {
-        const alerts = document.querySelectorAll(".friend-notification");
-
-        alerts.forEach(function (alert) {
-            alert.remove();
-        });
-    }, 5000);
-</script>
 
 <div class="card shadow-sm mb-4">
     <div class="card-body">
