@@ -8,7 +8,7 @@ class Event(models.Model):
     start_date_time = models.DateTimeField(default=timezone.now)
     end_date_time = models.DateTimeField(default=timezone.now)
     location = models.CharField(max_length=100)
-    description = models.TextField(max_length=250)
+    description = models.TextField(max_length=500)
     private = models.BooleanField(default=False)
     event_host = models.ForeignKey(
         settings.AUTH_USER_MODEL,

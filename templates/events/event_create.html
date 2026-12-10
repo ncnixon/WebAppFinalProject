@@ -4,10 +4,131 @@
 {% block title %}New Event{% endblock title %}
 
 {% block content %}
-<h1>New Event</h1>
-<form method="post">{% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn btn-success ms-2" type="submit">Save Event</button>
-</form>
+
+<div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
+        <a href="{% url 'event_list' %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to all events </a>
+        <p style="margin-top: 30px; font-weight: bold;">(Going back won't save your post)</p>
+</div>
+
+<div class="mx-auto" style="max-width: 100%;">
+    <h1 style="text-align: center; font-size: 50px">New Event</h1>
+
+    <form method="post" class="text-center">
+        {% csrf_token %}
+
+        <div class="form-container">
+            
+
+            <div class="form-group d-flex justify-content-center align-items-center" style="margin-bottom: 10px; margin-left: -30px;">
+                <label class="form-label mb-0 me-2 justify-content-right">
+                    Title:
+                </label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="error-message">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+
+
+            <!-- date and time -->
+        
+            <div class="row d-flex justify-content-center" style=" margin-left: -70px;">
+                <div class="col-auto form-group" style="margin-bottom: 10px; margin-right: -5px; margin-top: 25px; text-align: left;">
+                    <label class="form-label d-flex align-items-center">
+                        <a style="margin-right: 4px;">
+                            From: 
+                        </a>
+                        <a>
+                            {{ form.start_date_time }}
+                        </a>
+                    </label>
+                    
+                    {% if form.start_date_time.errors %}
+                        <div class="error-message">{{ form.start_date_time.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col-auto form-group" style="margin-bottom: 10px; text-align: left; margin-top: 25px;">
+                    <label class="form-label d-flex align-items-center">
+                        <a style="margin-right: 4px;">
+                            To: 
+                        </a>
+                        <a>
+                            {{ form.end_date_time }}
+                        </a>
+                    </label>
+                    
+                    {% if form.end_date_time.errors %}
+                        <div class="error-message">{{ form.end_date_time.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group" style="margin-bottom: 30px; margin-left: -100px;">
+                <label class="form-label">
+                    Location:
+                </label>
+                {{ form.location }}
+                {% if form.location.errors %}
+                <div class="error-message">
+                    {{ form.location.errors }}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Description -->
+            <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+                <div class="d-flex justify-content-center" style="margin-right: 20px; margin-bottom: 0px;">
+                    <label class="form-label" style="text-align: left;">
+                        Description:
+                    </label>
+                </div>
+                
+                <div class="form-group d-flex justify-content-center">
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <div class="error-message">{{ form.description.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+
+            <!-- Private -->
+            <div class="form-group form-check" style="margin-bottom: 60px;">
+                <a style="margin-right: 10px;">
+                    <label class="form-check-label">
+                        Check box if private event
+                    </label>
+                    
+                </a>
+                {{ form.private }}
+                {% if form.private.errors %}
+                <div class="error-message">{{ form.private.errors }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-success" id="login-btn" type="submit" style="margin-bottom: 40px;">Save Event!</button>
+        </div>
+    </form>
+</div>
+
+<style>
+  /* Makes user-typed text inside inputs bigger */
+  form input, form textarea, form select {
+    font-size: 1.25rem !important; /* Adjust size as needed (e.g., 20px) */
+    padding: 10px;
+  }
+
+  /* Makes field labels bigger */
+  form label {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+</style>
+
 
 {% endblock content %}

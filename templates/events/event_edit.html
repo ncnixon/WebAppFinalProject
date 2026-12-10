@@ -4,10 +4,25 @@
 {% block title %}EditEvent{% endblock title %}
 
 {% block content %}
-<h1>Edit {{ object.title }}</h1>
-<form action="" method="post">{% csrf_token %}
-    {{ form|crispy }}
-    <button class="btn btn-info ms-2" type="submit">Update</button>
-</form>
+<div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
+        <a href="{% url 'event_list' %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to all events </a>
+</div>
+<div class="justify-content-left" style="margin-top: 40px; margin-left: 40px;">
+        <a href="{% url 'event_detail' object.pk %}" class="btn btn-success" id="login-btn" style="margin-bottom: -15px;"> < Back to "{{ event.title | truncatechars:20 }}"</a>
+        <p style="margin-top: 30px; font-weight: bold;">(Going back won't save changes)</p>
+</div>
+
+
+<div class="mx-auto" style="max-width: 70%;">
+    <h1 style="text-align: center; font-size: 50px">Edit</h1>
+    <h1 style="font-size: 40px; max-width: 80%; margin: 0 auto; text-align: center; overflow-wrap: break-word; margin-top: -40px; margin-bottom: 15px;">"{{ object.title }}"</h1>
+
+    <form action="" method="post">{% csrf_token %}
+        {{ form|crispy }}
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-success" id="login-btn" type="submit" style="margin-bottom: 20px;">Update</button>
+        </div>
+    </form>
+</div>
 
 {% endblock content %}
