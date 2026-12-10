@@ -17,7 +17,9 @@
     <header class="nav-sticky" style="position: relative; z-index: 1030;">
     <nav class="navbar navbar-expand-lg bg-body-tertiary" style="padding:0">
     <div class="container-fluid" id="nav-bar">
-        <a class="navbar-brand" href="{% url 'home' %}">OnlyFriends</a>
+        <!-- <a class="navbar-brand" href="{% url 'home' %}">OnlyFriends</a> -->
+         <a class="navbar-brand" href="{% url 'home' %}" style="background-color: var(--cream); padding: 8px; border-radius: 50%;">
+            <img src="{% static 'images/OnlyFriends.png' %}" alt="OnlyFriends logo" height="50px"></a>
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false"

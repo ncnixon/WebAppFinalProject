@@ -57,7 +57,7 @@
 
 
         <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
-            <h5 class="card-header" style="text-align: center; background-color: var(--light-orange); border: 2px solid var(--maroon); font-family: Quicksand;">Bio:</h5>
+            <h5 class="card-header" style="text-align: center; background-color: var(--light-orange); border: 2px solid var(--maroon); font-family: Quicksand; color: black;">Bio:</h5>
             
             <div class="card-body" style="text-align: center; border: 2px solid var(--maroon)">
                 <p class="card-text">
@@ -70,14 +70,14 @@
 
     <form action="{% url 'logout' %}" method="post" style="padding-bottom: 2rem">
         {% csrf_token %}
-        <div style="text-align: center; margin-top: 20px;">
-            <button type="submit" style="background-color: #fdf1d8; color: #082434; border-color: #082434;">Log Out</button> |
+        <div style="text-align: center; margin-top: 50px;">
+            <button type="submit" id="profile-btn">Log Out</button>
         </div>
     </form>
 
 
-    <div style="text-align: center; margin-top: 20px; padding-bottom: 2rem;">
-        <a href="{% url 'finish_acc_setup' %}" class="btn" style="background-color: #fdf1d8; color: #082434; border-color: #082434;">
+    <div style="text-align: center; margin-top: 10px; padding-bottom: 2rem;">
+        <a href="{% url 'finish_acc_setup' %}" class="btn" id="profile-btn">
             Edit Profile
         </a>
     </div>

@@ -466,7 +466,7 @@ h4{
 }
 
 .events-link:hover {
-  color:var(--light-blue); /* Replace with your desired hover color or CSS variable */
+  color:var(--maroon); /* Replace with your desired hover color or CSS variable */
 }
 
 /*----------friends-------*/
@@ -478,4 +478,29 @@ h4{
 #friend-request-btn:hover{
     color: white;
     background-color: var(--maroon-dark);
+}
+/*------events------*/
+#event-links:hover{
+    color: var(--maroon);
+}
+
+#manage-btn{
+    border-color: var(--maroon-dark); 
+    color: var(--maroon-dark);
+}
+
+#manage-btn:hover{
+    color: white;
+    background-color: var(--maroon-dark);
+}
+
+/*viewprofile*/
+#profile-btn{
+    background-color: var(--maroon-dark);
+    color: var(--cream);
+}
+
+#profile-btn:hover{
+    background-color: var(--maroon-dark);
+    color: var(--cream);
 }
