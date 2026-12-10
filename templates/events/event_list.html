@@ -80,6 +80,64 @@
                     </div>
                     </div>
                 {% endif %}
+                {% if event.private %}
+                <p style="text-align: left; margin-top: 20px; margin-bottom: 20px; font-size: 30px; font-family: Quicksand; font-weight: semi-bold">
+                    Current Private Events
+                </p>
+                <div class="card mb-3" style="max-width: 45%;">
+                        
+                        <div class="card-header">
+                            <p class="fw-bold" style="font-size: 30px; text-decoration: underline">
+                                <a href="{{ event.get_absolute_url }}" class="events-link" id="event-links">{{ event.title }}</a>
+                            </p>
+                                                    
+                            <p class="text-muted" style="margin-bottom: 3px">Hosted by:</p> 
+                            
+                            <div class="d-flex align-items-center gap-2" style="margin-left: -8px">
+                                <div style="margin-bottom: 18px;">
+                                    {% if user.profile_pic %}
+                                        <img src="{{ event.event_host.profile_pic.url }}" alt="{{ user.display_name }}" 
+                                            style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                                    {% else %}
+                                        <!-- Fallback default avatar -->
+                                        <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc;"></div>
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <span class = "fw-bold" style="font-size: 22px">{{ event.event_host.display_name }}</span>
+                                    <p class="text-muted" style="font-size: 13px">   @{{ event.event_host.username }}</p> 
+                                </div>
+                            </div>
+                            
+
+                            <div class="row">
+                                <div class="col">
+                                    <div class="text-muted">Start:</div> 
+                                    <p class = "fw-bold" >{{ event.start_date_time }}</p>
+                                    <div class="text-muted">End:</div> 
+                                    <p class = "fw-bold" >{{ event.end_date_time }}</p>
+                                </div>
+
+                                <div class="col">
+                                    <div class="text-muted">Location:</div> 
+                                    <p class = "fw-bold" >{{ event.location }}</p>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <div class="card-body">
+                            {% if event.description|length > 50 %}
+                            <p class="fw-bold">Description:</p>
+                                {{ event.description|slice:":50" }} <a style="text-decoration: underline" class="events-link" href="{{ event.get_absolute_url }}">...view more</a>
+                            {% else %}
+                                {{ event.description }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    </div>
+                {% endif %}
             {% empty %}
                 <p>No public events available.</p>
             {% endfor %}
