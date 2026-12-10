@@ -2,6 +2,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
+from datetime import timedelta
 
 from .forms import RSVPForm
 from .models import Event, RSVP
@@ -19,7 +20,8 @@ class RSVPDetailTests(TestCase):
         )
         self.event = Event.objects.create(
             title="Django Meetup",
-            date_time=timezone.now(),
+            start_date_time=timezone.now(),
+            end_date_time=timezone.now() + timedelta(hours=1),
             location="Library",
             description="A meetup",
             private=False,
