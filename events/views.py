@@ -1,7 +1,7 @@
 from django.shortcuts import redirect
 from django.views.generic.edit import CreateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from .models import Event
+from .models import Event, RSVP
 from django.views.generic import ListView, DetailView, UpdateView
 from django.urls import reverse_lazy
 from .forms import EventForm, RSVPForm
@@ -49,10 +49,24 @@ class EventDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
         self.object = self.get_object()
         if (
             self.object.event_host == request.user
-            or self.object.rsvps.filter(signup_user=request.user).exists()
+            #or self.object.rsvps.filter(signup_user=request.user).exists()
         ):
             return redirect(self.object.get_absolute_url())
+        
+        existing_rsvp = self.object.rsvps.filter(signup_user=request.user).first()
+       
+        if existing_rsvp:
+            existing_rsvp.delete()# Un-RSVP
+        else:
+            RSVP.objects.create(
+                event=self.object,
+                signup_user=request.user,
+                signup=True
+            )
 
+        return redirect(self.object.get_absolute_url())    
+       
+        """
         form = RSVPForm(request.POST)
 
         if form.is_valid():
@@ -64,7 +78,7 @@ class EventDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
 
         context = self.get_context_data(form=form)
         return self.render_to_response(context)
-
+        """
 class EventDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Event
     template_name = "events/event_delete.html"
