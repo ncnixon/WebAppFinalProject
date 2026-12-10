@@ -16,14 +16,16 @@
 /*-----------base structure-----------*/
 :root{
     --maroon: #730237;
-    --maroon-dark: #520127;
+    --maroon-dark: #460121; /* #520127 */
     --cream: #F8F5EC;
     --light-orange: #D96704;
-    --orange-red: #F23D3D;
+    --nav-orange: #B15302;
+    --orange-red: #D23232; /*F23D3D*/
     --light-blue: #BADCE5;
     --white-blue: #E5F5F9;
     --dark-text: #21403A;
     --white: #FDFCFD;
+    --blue-link: #0264F7;
 }
 
 html{
@@ -87,7 +89,7 @@ h4{
 }
 
 #nav-bar{
-    background-color: var(--maroon); 
+    background-color: var(--maroon-dark); 
     padding: 0.5rem; 
     border-bottom-style: double;
     border-width: 5px;
@@ -100,7 +102,7 @@ h4{
 
 #nav-login{
     color: var(--cream); 
-    background-color: var(--light-orange); 
+    background-color: var(--nav-orange); 
     margin: 0; 
     padding: 8px; 
     padding-left: 10px; 
@@ -121,7 +123,7 @@ h4{
 
 #nav-signup{
     color: var(--cream); 
-    background-color: var(--light-orange); 
+    background-color: var(--nav-orange); 
     margin: 0; 
     padding: 8px; 
     padding-left: 10px; 
@@ -156,7 +158,7 @@ h4{
 }
 
 #nav-main-menu-item a[aria-current="page"]{
-    background-color: var(--maroon-dark);
+    background-color: var(--maroon);
 
 }
 /*~~~~~~~profile dropdown~~~~~~~~~~*/
@@ -312,6 +314,33 @@ h4{
     color: var(--white);
 }
 /**********home page**************/
+#header-2-home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    padding-top: 3rem;
+}
+
+#home-btn-maroon{
+    color: var(--maroon-dark);
+    border-color: var(--maroon-dark);
+}
+
+#home-btn-maroon:hover{
+    color: white;
+    background-color: var(--maroon-dark);
+}
+
+#home-btn-second{
+    color: var(--orange-red);
+    border-color: var(--orange-red);
+}
+
+#home-btn-second:hover{
+    color: white;
+    background-color: var(--orange-red);
+}
 /*~~~~~~~~~~hero section~~~~~~~~~~*/
 .hero-section{
     display: flex;
@@ -319,7 +348,7 @@ h4{
     justify-content: center;
     align-items: center;
     background-image: linear-gradient(to left, rgba(255,0,0,0), var(--maroon-dark)),
-                    url(../images/dean-of-students.jpeg);
+                    url(../images/dean-of-students.webp);
     background-size: cover;
     background-position: bottom;
     padding: 5rem;
@@ -364,7 +393,7 @@ h4{
 }
 /*~~~~~~~~~~site perks~~~~~~~~~*/
 .perk-cards{
-    padding-top: 3rem;
+    padding-top: 1rem;
 }
 
 #promotions{
@@ -380,7 +409,7 @@ h4{
 }
 
 #num1{
-    background-image: url(../images/make-friends-lead.jpeg);
+    background-image: url(../images/make-friends-lead.webp);
     background-position: center;
     background-size:cover;
     border-radius: 1rem;
@@ -388,13 +417,13 @@ h4{
 }
 
 #num2{
-    background-image: url(../images/people_flag.jpg);
+    background-image: url(../images/people_flag.webp);
     background-size:cover;
     border-radius: 1rem;
 }
 
 #num3{
-    background-image: url(../images/crowd.jpg);
+    background-image: url(../images/crowd.webp);
     background-size:cover;
     border-radius: 1rem;
 }
@@ -438,4 +467,15 @@ h4{
 
 .events-link:hover {
   color:var(--light-blue); /* Replace with your desired hover color or CSS variable */
+}
+
+/*----------friends-------*/
+#friend-request-btn{
+    border-color: var(--maroon-dark);
+    color: var(--maroon-dark);
+}
+
+#friend-request-btn:hover{
+    color: white;
+    background-color: var(--maroon-dark);
 }

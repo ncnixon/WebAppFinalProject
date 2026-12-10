@@ -55,7 +55,7 @@
                                     <div class="row">
                                         <div class="col">
                                             <div class="text-muted">Date & Time:</div> 
-                                            <p class = "fw-bold" >{{ event.date_time }}</p>
+                                            <p class = "fw-bold" >{{ event.start_date_time }}</p>
                                         </div>
 
                                         <div class="col">
@@ -84,29 +84,32 @@
             <h4>No events available. <a href="{% url 'event_create' %}">Host the first one!</a></h4>
         
         {% else %}
-        {% if user.is_authenticated %}
+        {% endif %}
+        <!-- {% if user.is_authenticated %}
             <p>Current public events | <a href="{% url 'event_create' %}">Host a new event</a></p>
         {% else %}
             <p>Current public events | <a href="{% url 'login' %}">Login</a> to host events, RSVP, and view private events you're invited to</p>
         {% endif %}
 
         {% for event in event_list %}
-        {% if event.private == False or event.event_host == request.user %}
-        <div class="card">
-            <div class="card-header">
-                <span class="fw-bold">
-                    <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
-                </span>
-                <span class="text-muted">Hosted by {{ event.event_host }} |
-                    {{ event.start_date_time }} to {{ event.end_date_time }} | {{ event.location }}</span>
-            </div>
-            <div class="card-body">
-                {{ event.description }}
-            </div>
-        </div>
+            {% if event.private == False or event.event_host == request.user %}
+                <div class="card">
+                    <div class="card-header">
+                        <span class="fw-bold">
+                            <a href="{{ event.get_absolute_url }}">{{ event.title }}</a>
+                        </span>
+                        <span class="text-muted">Hosted by {{ event.event_host }} |
+                            {{ event.start_date_time }} to {{ event.end_date_time }} | {{ event.location }}</span>
+                    </div>
+                    <div class="card-body">
+                        {{ event.description }}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %} -->
 
         <!-- right column - private events or login prompt -->
-        <div class="col-md-6">
+        <!-- <div class="col-md-6">
             {% if user.is_authenticated %}
                 <p style="text-align: left; margin-top: 20px; margin-bottom: 20px; font-size: 30px; font-family: Quicksand;">
                     Your private events
@@ -129,9 +132,9 @@
                                             {% if user.profile_pic %}
                                                 <img src="{{ event.event_host.profile_pic.url }}" alt="{{ user.display_name }}" 
                                                     style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
-                                            {% else %}
+                                            {% else %} -->
                                                 <!-- Fallback default avatar -->
-                                                <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc;"></div>
+                                                <!-- <div style="width: 60px; height: 60px; border-radius: 50%; background: #ccc;"></div>
                                             {% endif %}
                                         </div>
 
@@ -179,5 +182,5 @@
             {% endif %}
         </div>
     </div>
-</div>
+</div> -->
 {% endblock content %}
