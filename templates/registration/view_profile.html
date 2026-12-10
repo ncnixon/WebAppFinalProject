@@ -5,7 +5,7 @@
 {% block content %}
 
 {% if user.is_authenticated %}
-    <div class="row">
+    <div class="row" style="padding-right: 0;">
         
         <div style="flex: 1">
             <div style="margin-top: 20px">
@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <div style="flex: 6">
+        <div style="flex: 6; padding-right: 0;">
             <div style="text-align: left; margin-left: 50px; margin-top: 45px; font-size: 70px; font-family: Quicksand; font-weight: semibold;">
                 <a>{{ user.display_name }}</a>
             </div>
@@ -56,7 +56,7 @@
         </div>
 
 
-        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand;">
+        <div style="flex: 1; text-align: left; font-size: 25px; font-family: Quicksand; margin-right: 0;">
             <h5 class="card-header" style="text-align: center; background-color: var(--light-orange); border: 2px solid var(--maroon); font-family: Quicksand; color: black;">Bio:</h5>
             
             <div class="card-body" style="text-align: center; border: 2px solid var(--maroon)">

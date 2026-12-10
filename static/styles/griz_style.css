@@ -501,6 +501,7 @@ h4{
 }
 
 #profile-btn:hover{
-    background-color: var(--maroon-dark);
-    color: var(--cream);
+    border-color: var(--maroon-dark);
+    color: var(--maroon-dark);
+    background-color: var(--cream);
 }
